@@ -1,0 +1,389 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+.app-root {
+  height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  height: 100%;
+  background-color: #050505;
+}
+
+.map-area {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #27272a;
+  background: #111111;
+}
+
+.map-toolbar {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #18181b;
+  color: #ffffff;
+}
+
+.map-canvas-wrapper {
+  flex: 1;
+  overflow: auto;
+  background: #0a0a0a;
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-canvas-wrapper.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.map-canvas-stage {
+  position: relative;
+}
+
+.context-accordion-overlay {
+  position: absolute;
+  z-index: 5;
+}
+
+.node-controls-overlay {
+  position: absolute;
+  z-index: 4;
+}
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #050505;
+}
+
+.chat-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #27272a;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-input-container {
+  border-top: 1px solid #27272a;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #111111;
+}
+
+.chat-input {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #3f3f46;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.chat-send-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-primary {
+  background: #27272a;
+  color: #ffffff;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-secondary {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #3f3f46;
+  color: #ffffff;
+}
+
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: #050505;
+}
+
+.start-card {
+  width: min(680px, 96vw);
+  background: #111111;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.start-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.start-subtitle {
+  margin-top: 0.5rem;
+  color: #d4d4d8;
+  font-size: 0.95rem;
+}
+
+.start-input {
+  width: 100%;
+  margin-top: 1.25rem;
+  min-height: 120px;
+  resize: vertical;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #18181b;
+  color: #ffffff;
+}
+
+.start-button {
+  margin-top: 0.9rem;
+  width: 100%;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #3f3f46;
+}
+
+.branch-manager {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: rgba(17, 17, 17, 0.92);
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 0.35rem;
+}
+
+.branch-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #18181b;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.branch-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.context-accordion {
+  background: #111111;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 0.6rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.context-accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.context-accordion-title {
+  color: #d4d4d8;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.context-accordion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.accordion-node-card {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+}
+
+.accordion-node-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #d4d4d8;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35rem;
+}
+
+.accordion-node-answer {
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.accordion-node-controls {
+  margin-top: 0.35rem;
+}
+
+.accordion-node-children {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.accordion-right {
+  padding-left: 0.6rem;
+  border-left: 1px dashed #3f3f46;
+}
+
+.accordion-down {
+  padding-left: 0.6rem;
+  border-left: 1px solid #27272a;
+}
+
+.node-main {
+  fill: #18181b;
+  stroke: #a1a1aa;
+  stroke-width: 1.5;
+}
+
+.node-main-text {
+  fill: #ffffff;
+}
+
+.node-context {
+  fill: #27272a;
+  stroke: #71717a;
+  stroke-width: 1.5;
+}
+
+.node-context-text {
+  fill: #ffffff;
+}
+
+.node-selected {
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+
+.connection-vertical {
+  stroke: #e5e5e5;
+  stroke-width: 1.75;
+}
+
+.connection-horizontal {
+  stroke: #9ca3af;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.chat-message {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.chat-message-node {
+  border-left: 3px solid #e5e5e5;
+}
+
+.chat-message-node-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #d4d4d8;
+  margin-bottom: 0.2rem;
+}
+
+.chat-message-timestamp {
+  font-size: 0.7rem;
+  color: #a1a1aa;
+  margin-top: 0.25rem;
+}
+
+.selected-node-info {
+  font-size: 0.8rem;
+  color: #e5e5e5;
+}
+
+.selected-node-title {
+  font-weight: 600;
+}
+
+.node-edit-input {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #c4cede;
+  font-size: 0.8rem;
+}
+
