@@ -1,11 +1,13 @@
 import React, { useMemo } from 'react';
-import { computeNodePosition, NODE_HEIGHT, NODE_WIDTH } from '../utils/layoutUtils.js';
+import { computeNodePosition, NODE_HEIGHT, NODE_WIDTH } from '../utils/layoutUtils';
+import { useTypewriter } from '../hooks/useTypewriter';
+import type { Node } from '../types/mindMap';
 
-function wrapText(text, maxCharsPerLine) {
+function wrapText(text: string, maxCharsPerLine: number): string[] {
   const words = (text || '').split(/\s+/).filter(Boolean);
   if (words.length === 0) return [''];
 
-  const lines = [];
+  const lines: string[] = [];
   let current = '';
   for (const w of words) {
     const next = current ? `${current} ${w}` : w;
@@ -20,22 +22,27 @@ function wrapText(text, maxCharsPerLine) {
   return lines.slice(0, 4);
 }
 
-function MindMapNode({ node, isSelected, onSelect }) {
+interface MindMapNodeProps {
+  node: Node;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+}
+
+function MindMapNode({ node, isSelected, onSelect }: MindMapNodeProps) {
   const pos = computeNodePosition(node.level, node.branch);
-  const rectClass =
-    node.kind === 'main' ? 'node-main' : 'node-context';
+  const rectClass = node.kind === 'main' ? 'node-main' : 'node-context';
 
   const selectedClass = isSelected ? ' node-selected' : '';
-  const textClass =
-    node.kind === 'main' ? 'node-main-text' : 'node-context-text';
+  const textClass = node.kind === 'main' ? 'node-main-text' : 'node-context-text';
 
+  const displayText = useTypewriter(node.text || '', isSelected, 22);
   const titleLines = useMemo(
     () => wrapText(node.title || 'Pregunta', 22).slice(0, 2),
     [node.title]
   );
   const answerLines = useMemo(
-    () => wrapText(node.text || '', 22).slice(0, 4),
-    [node.text]
+    () => wrapText(displayText, 22).slice(0, 4),
+    [displayText]
   );
 
   return (
@@ -85,4 +92,3 @@ function MindMapNode({ node, isSelected, onSelect }) {
 }
 
 export default MindMapNode;
-

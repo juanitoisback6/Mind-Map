@@ -168,54 +168,72 @@ body {
 
 .start-card {
   width: min(680px, 96vw);
-  background: #111111;
-  border: 1px solid #27272a;
-  border-radius: 12px;
-  padding: 1.5rem;
+  background: #0c0c0c;
+  border: 1px solid #1f1f1f;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .start-title {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fafafa;
 }
 
 .start-subtitle {
   margin-top: 0.5rem;
-  color: #d4d4d8;
+  color: #a1a1aa;
   font-size: 0.95rem;
 }
 
 .start-input {
   width: 100%;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   min-height: 120px;
   resize: vertical;
-  padding: 0.75rem 0.9rem;
-  border-radius: 10px;
-  border: 1px solid #3f3f46;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #27272a;
   font-family: inherit;
   font-size: 1rem;
-  background: #18181b;
-  color: #ffffff;
+  background: #09090b;
+  color: #fafafa;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.start-input:focus {
+  outline: none;
+  border-color: #3f3f46;
+  box-shadow: 0 0 0 2px rgba(63, 63, 70, 0.2);
 }
 
 .start-button {
-  margin-top: 0.9rem;
+  margin-top: 1rem;
   width: 100%;
   justify-content: center;
-  padding: 0.6rem 0.9rem;
+  padding: 0.75rem 1rem;
   border: 1px solid #3f3f46;
+  background: #18181b;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.start-button:hover:not(:disabled) {
+  background: #27272a;
+  border-color: #52525b;
 }
 
 .branch-manager {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  background: rgba(17, 17, 17, 0.92);
+  background: rgba(9, 9, 11, 0.95);
   border: 1px solid #27272a;
   border-radius: 10px;
-  padding: 0.35rem;
+  padding: 0.4rem;
+  backdrop-filter: blur(8px);
 }
 
 .branch-input {
@@ -223,15 +241,25 @@ body {
   height: 36px;
   padding: 0 0.6rem;
   border-radius: 8px;
-  border: 1px solid #3f3f46;
-  background: #18181b;
-  color: #ffffff;
+  border: 1px solid #27272a;
+  background: #09090b;
+  color: #fafafa;
   font-size: 0.9rem;
+  transition: border-color 0.15s ease;
+}
+
+.branch-input:focus {
+  outline: none;
+  border-color: #3f3f46;
 }
 
 .branch-actions {
   display: flex;
   gap: 0.35rem;
+}
+
+.branch-actions .btn-secondary:hover:not(:disabled) {
+  background: #27272a;
 }
 
 .context-accordion {
@@ -307,23 +335,25 @@ body {
 }
 
 .node-main {
-  fill: #18181b;
-  stroke: #a1a1aa;
+  fill: #0c0c0c;
+  stroke: #52525b;
   stroke-width: 1.5;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
 }
 
 .node-main-text {
-  fill: #ffffff;
+  fill: #fafafa;
 }
 
 .node-context {
-  fill: #27272a;
-  stroke: #71717a;
+  fill: #18181b;
+  stroke: #3f3f46;
   stroke-width: 1.5;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
 }
 
 .node-context-text {
-  fill: #ffffff;
+  fill: #e4e4e7;
 }
 
 .node-selected {
@@ -331,15 +361,25 @@ body {
   stroke-dasharray: 4 3;
 }
 
+.node-main.node-selected {
+  stroke: #71717a;
+}
+
+.node-context.node-selected {
+  stroke: #52525b;
+}
+
 .connection-vertical {
-  stroke: #e5e5e5;
-  stroke-width: 1.75;
+  stroke: #3f3f46;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .connection-horizontal {
-  stroke: #9ca3af;
+  stroke: #27272a;
   stroke-width: 1.5;
-  stroke-dasharray: 4 3;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
 }
 
 .chat-message {

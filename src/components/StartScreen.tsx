@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
-import mockAi from '../utils/mockAi.js';
+import mockAi from '../utils/mockAi';
 
-function StartScreen({ onStartMap }) {
+interface StartScreenProps {
+  onStartMap: (payload: { question: string; answer: string }) => void;
+}
+
+function StartScreen({ onStartMap }: StartScreenProps) {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -45,4 +49,3 @@ function StartScreen({ onStartMap }) {
 }
 
 export default StartScreen;
-

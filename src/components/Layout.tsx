@@ -1,5 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react';
-import MindMapCanvas from './MindMapCanvas.jsx';
+import MindMapCanvas from './MindMapCanvas';
+import type { NodesById } from '../types/mindMap';
+
+interface LayoutProps {
+  nodesById: NodesById;
+  selectedNodeId: string;
+  onSelectNode: (id: string) => void;
+  onCreateDown: (parentId: string, payload: { question: string; answer: string }) => void;
+  onCreateRight: (parentId: string, payload: { question: string; answer: string }) => void;
+}
 
 function Layout({
   nodesById,
@@ -7,9 +16,15 @@ function Layout({
   onSelectNode,
   onCreateDown,
   onCreateRight,
-}) {
-  const wrapperRef = useRef(null);
-  const dragStateRef = useRef(null);
+}: LayoutProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    scrollLeft: number;
+    scrollTop: number;
+  } | null>(null);
   const [isPanning, setIsPanning] = useState(false);
 
   const wrapperClassName = useMemo(
@@ -17,14 +32,14 @@ function Layout({
     [isPanning]
   );
 
-  function shouldIgnorePan(target) {
+  function shouldIgnorePan(target: EventTarget | null): boolean {
     if (!(target instanceof Element)) return false;
     return Boolean(
       target.closest('input, textarea, button, .branch-manager, .context-accordion')
     );
   }
 
-  function handlePointerDown(event) {
+  function handlePointerDown(event: React.PointerEvent) {
     if (event.button !== 0) return;
     if (!wrapperRef.current) return;
     if (shouldIgnorePan(event.target)) return;
@@ -41,7 +56,7 @@ function Layout({
     event.preventDefault();
   }
 
-  function handlePointerMove(event) {
+  function handlePointerMove(event: React.PointerEvent) {
     const drag = dragStateRef.current;
     const wrapper = wrapperRef.current;
     if (!drag || !wrapper) return;
@@ -55,7 +70,7 @@ function Layout({
     wrapper.scrollTop = drag.scrollTop - dy;
   }
 
-  function stopPanning(event) {
+  function stopPanning(event: React.PointerEvent) {
     const wrapper = wrapperRef.current;
     const drag = dragStateRef.current;
     if (wrapper && drag && drag.pointerId === event.pointerId) {
@@ -69,15 +84,15 @@ function Layout({
     dragStateRef.current = null;
   }
 
-  function handlePointerUp(event) {
+  function handlePointerUp(event: React.PointerEvent) {
     stopPanning(event);
   }
 
-  function handlePointerCancel(event) {
+  function handlePointerCancel(event: React.PointerEvent) {
     stopPanning(event);
   }
 
-  function handlePointerLeave(event) {
+  function handlePointerLeave(event: React.PointerEvent) {
     if (!isPanning) return;
     stopPanning(event);
   }
@@ -111,4 +126,3 @@ function Layout({
 }
 
 export default Layout;
-

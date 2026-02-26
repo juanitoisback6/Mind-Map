@@ -1,13 +1,22 @@
 import React, { useMemo } from 'react';
-import { computeNodePosition, NODE_HEIGHT, NODE_WIDTH } from '../utils/layoutUtils.js';
-import MindMapConnection from './MindMapConnection.jsx';
-import MindMapNode from './MindMapNode.jsx';
-import ContextAccordion from './ContextAccordion.jsx';
-import BranchManager from './BranchManager.jsx';
+import { computeNodePosition, NODE_HEIGHT, NODE_WIDTH } from '../utils/layoutUtils';
+import MindMapConnection from './MindMapConnection';
+import MindMapNode from './MindMapNode';
+import ContextAccordion from './ContextAccordion';
+import BranchManager from './BranchManager';
+import type { Node, NodesById } from '../types/mindMap';
 
 const MIN_WIDTH = 900;
 const MIN_HEIGHT = 600;
 const PAD = 220;
+
+interface MindMapCanvasProps {
+  nodesById: NodesById;
+  selectedNodeId: string;
+  onSelectNode: (id: string) => void;
+  onCreateDown: (parentId: string, payload: { question: string; answer: string }) => void;
+  onCreateRight: (parentId: string, payload: { question: string; answer: string }) => void;
+}
 
 function MindMapCanvas({
   nodesById,
@@ -15,7 +24,7 @@ function MindMapCanvas({
   onSelectNode,
   onCreateDown,
   onCreateRight,
-}) {
+}: MindMapCanvasProps) {
   const canvasNodes = useMemo(() => {
     return Object.values(nodesById).filter(
       (n) => n.kind === 'main' || n.kind === 'context'
@@ -37,7 +46,7 @@ function MindMapCanvas({
   }, [canvasNodes]);
 
   const connections = useMemo(() => {
-    const list = [];
+    const list: { id: string; from: Node; to: Node; type: 'vertical' | 'horizontal' }[] = [];
     for (const n of canvasNodes) {
       if (n.downId) {
         const child = nodesById[n.downId];
@@ -67,7 +76,7 @@ function MindMapCanvas({
     if (selectedNode.kind === 'context') return selectedNode.id;
 
     if (selectedNode.kind === 'accordion') {
-      let cur = selectedNode;
+      let cur: Node | null = selectedNode;
       while (cur && cur.parentId) {
         const parent = nodesById[cur.parentId];
         if (!parent) return null;
@@ -148,4 +157,3 @@ function MindMapCanvas({
 }
 
 export default MindMapCanvas;
-

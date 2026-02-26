@@ -1,12 +1,20 @@
 import React, { useMemo, useState } from 'react';
-import mockAi from '../utils/mockAi.js';
+import mockAi from '../utils/mockAi';
+import type { Node } from '../types/mindMap';
+
+interface BranchManagerProps {
+  node: Node;
+  hideRight?: boolean;
+  onCreateDown: (payload: { question: string; answer: string }) => void | Promise<void>;
+  onCreateRight: (payload: { question: string; answer: string }) => void | Promise<void>;
+}
 
 function BranchManager({
   node,
   hideRight = false,
   onCreateDown,
   onCreateRight,
-}) {
+}: BranchManagerProps) {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -87,4 +95,3 @@ function BranchManager({
 }
 
 export default BranchManager;
-

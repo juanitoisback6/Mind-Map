@@ -1,7 +1,14 @@
 import React from 'react';
-import { computeNodePosition, NODE_HEIGHT, NODE_WIDTH } from '../utils/layoutUtils.js';
+import { computeNodePosition, NODE_HEIGHT, NODE_WIDTH } from '../utils/layoutUtils';
+import type { Node } from '../types/mindMap';
 
-function MindMapConnection({ from, to, type }) {
+interface MindMapConnectionProps {
+  from: Node;
+  to: Node;
+  type: 'vertical' | 'horizontal';
+}
+
+function MindMapConnection({ from, to, type }: MindMapConnectionProps) {
   const fromPos = computeNodePosition(from.level, from.branch);
   const toPos = computeNodePosition(to.level, to.branch);
 
@@ -21,4 +28,3 @@ function MindMapConnection({ from, to, type }) {
 }
 
 export default MindMapConnection;
-

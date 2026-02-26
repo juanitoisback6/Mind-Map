@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
-import Layout from './components/Layout.jsx';
-import StartScreen from './components/StartScreen.jsx';
-import useMindMap from './hooks/useMindMap.js';
+import Layout from './components/Layout';
+import StartScreen from './components/StartScreen';
+import useMindMap from './hooks/useMindMap';
 
 function App() {
-  const [phase, setPhase] = useState('start'); // 'start' | 'map'
+  const [phase, setPhase] = useState<'start' | 'map'>('start');
   const mindMap = useMindMap();
 
-  function handleStartMap({ question, answer }) {
+  function handleStartMap({ question, answer }: { question: string; answer: string }) {
     mindMap.updateNodeTitle(mindMap.rootId, question || 'Pregunta inicial');
     mindMap.updateNodeText(mindMap.rootId, answer);
     mindMap.selectNode(mindMap.rootId);
     setPhase('map');
   }
 
-  function createDown(parentId, payload) {
+  function createDown(parentId: string, payload: { question: string; answer: string }) {
     const question = payload?.question || '';
     const answer = payload?.answer || '';
 
@@ -24,7 +24,7 @@ function App() {
     mindMap.updateNodeText(newId, answer);
   }
 
-  function createRight(parentId, payload) {
+  function createRight(parentId: string, payload: { question: string; answer: string }) {
     const question = payload?.question || '';
     const answer = payload?.answer || '';
 
@@ -52,4 +52,3 @@ function App() {
 }
 
 export default App;
-

@@ -1,5 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import BranchManager from './BranchManager.jsx';
+import BranchManager from './BranchManager';
+import type { NodesById } from '../types/mindMap';
+
+interface AccordionNodeProps {
+  nodeId: string;
+  nodesById: NodesById;
+  onSelectNode: (id: string) => void;
+  onCreateDown: (nodeId: string, payload: { question: string; answer: string }) => void;
+  onCreateRight: (nodeId: string, payload: { question: string; answer: string }) => void;
+}
 
 function AccordionNode({
   nodeId,
@@ -7,7 +16,7 @@ function AccordionNode({
   onSelectNode,
   onCreateDown,
   onCreateRight,
-}) {
+}: AccordionNodeProps) {
   const node = nodesById[nodeId];
   const rightId = node?.rightId || null;
   const downId = node?.downId || null;
@@ -67,15 +76,23 @@ function AccordionNode({
   );
 }
 
+interface ContextAccordionProps {
+  contextNodeId: string;
+  nodesById: NodesById;
+  onSelectNode: (id: string) => void;
+  onCreateDown: (nodeId: string, payload: { question: string; answer: string }) => void;
+  onCreateRight: (nodeId: string, payload: { question: string; answer: string }) => void;
+}
+
 function ContextAccordion({
   contextNodeId,
   nodesById,
   onSelectNode,
   onCreateDown,
   onCreateRight,
-}) {
+}: ContextAccordionProps) {
   const [isOpen, setIsOpen] = useState(true);
-  const accordionRef = useRef(null);
+  const accordionRef = useRef<HTMLDivElement>(null);
 
   const contextNode = nodesById[contextNodeId] || null;
   const firstAccordionId = useMemo(
@@ -86,10 +103,10 @@ function ContextAccordion({
   useEffect(() => {
     if (!isOpen) return undefined;
 
-    function handleOutsideClick(event) {
+    function handleOutsideClick(event: MouseEvent) {
       const el = accordionRef.current;
       if (!el) return;
-      if (!el.contains(event.target)) {
+      if (!el.contains(event.target as Node)) {
         setIsOpen(false);
       }
     }
@@ -128,4 +145,3 @@ function ContextAccordion({
 }
 
 export default ContextAccordion;
-

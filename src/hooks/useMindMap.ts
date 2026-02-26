@@ -1,16 +1,30 @@
 import { useRef, useState } from 'react';
+import type { Node, NodesById } from '../types/mindMap';
 
 const ROOT_ID = 'root';
 
-function getNextId(counterRef, prefix) {
+function getNextId(counterRef: React.MutableRefObject<number>, prefix: string): string {
   counterRef.current += 1;
   return `${prefix}-${counterRef.current}`;
+}
+
+interface CreateNodeParams {
+  id: string;
+  title?: string;
+  text?: string;
+  kind: Node['kind'];
+  parentId?: string | null;
+  level: number;
+  branch: number;
+  downId?: string | null;
+  rightId?: string | null;
+  lockRightAfterDown?: boolean;
 }
 
 function createNode({
   id,
   title = '',
-  text,
+  text = '',
   kind,
   parentId = null,
   level,
@@ -18,12 +32,12 @@ function createNode({
   downId = null,
   rightId = null,
   lockRightAfterDown = false,
-}) {
+}: CreateNodeParams): Node {
   return {
     id,
     title,
     text,
-    kind, // 'main' | 'context' | 'accordion'
+    kind,
     parentId,
     level,
     branch,
@@ -33,7 +47,7 @@ function createNode({
   };
 }
 
-function createInitialState() {
+function createInitialState(): { nodesById: NodesById; selectedNodeId: string } {
   const root = createNode({
     id: ROOT_ID,
     title: 'Pregunta inicial',
@@ -53,18 +67,16 @@ function createInitialState() {
 export function useMindMap() {
   const nodeCounterRef = useRef(0);
 
-  const [{ nodesById, selectedNodeId }, setState] = useState(() =>
-    createInitialState()
-  );
+  const [{ nodesById, selectedNodeId }, setState] = useState(createInitialState);
 
-  function selectNode(id) {
+  function selectNode(id: string): void {
     setState((prev) => ({
       ...prev,
       selectedNodeId: id,
     }));
   }
 
-  function updateNodeText(id, text) {
+  function updateNodeText(id: string, text: string): void {
     setState((prev) => {
       const existing = prev.nodesById[id];
       if (!existing) return prev;
@@ -78,7 +90,7 @@ export function useMindMap() {
     });
   }
 
-  function updateNodeTitle(id, title) {
+  function updateNodeTitle(id: string, title: string): void {
     setState((prev) => {
       const existing = prev.nodesById[id];
       if (!existing) return prev;
@@ -92,7 +104,7 @@ export function useMindMap() {
     });
   }
 
-  function addDownNode(parentId, questionText = '') {
+  function addDownNode(parentId: string, questionText = ''): string | null {
     const newNodeId = getNextId(nodeCounterRef, 'n');
 
     let created = false;
@@ -102,10 +114,8 @@ export function useMindMap() {
       if (!parent) return prev;
       if (parent.downId) return prev;
 
-      const childKind =
-        parent.kind === 'context' || parent.kind === 'accordion'
-          ? 'accordion'
-          : 'main';
+      const childKind: Node['kind'] =
+        parent.kind === 'context' || parent.kind === 'accordion' ? 'accordion' : 'main';
 
       const child = createNode({
         id: newNodeId,
@@ -126,7 +136,6 @@ export function useMindMap() {
 
       return {
         ...prev,
-        // Keep parent selected so its remaining button/input stay visible.
         selectedNodeId: parentId,
         nodesById: {
           ...prev.nodesById,
@@ -139,7 +148,7 @@ export function useMindMap() {
     return created ? newNodeId : null;
   }
 
-  function addRightNode(parentId, questionText = '') {
+  function addRightNode(parentId: string, questionText = ''): string | null {
     const newNodeId = getNextId(nodeCounterRef, 'n');
 
     let created = false;
@@ -150,10 +159,8 @@ export function useMindMap() {
       if (parent.rightId) return prev;
       if (parent.kind === 'accordion' && parent.lockRightAfterDown) return prev;
 
-      const childKind =
-        parent.kind === 'accordion'
-          ? 'accordion'
-          : 'context';
+      const childKind: Node['kind'] =
+        parent.kind === 'accordion' ? 'accordion' : 'context';
 
       const child = createNode({
         id: newNodeId,
@@ -169,7 +176,6 @@ export function useMindMap() {
 
       return {
         ...prev,
-        // Keep parent selected so its remaining button/input stay visible.
         selectedNodeId: parentId,
         nodesById: {
           ...prev.nodesById,
@@ -185,7 +191,7 @@ export function useMindMap() {
     return created ? newNodeId : null;
   }
 
-  function getNode(id) {
+  function getNode(id: string): Node | null {
     return nodesById[id] || null;
   }
 
@@ -206,4 +212,3 @@ export function useMindMap() {
 }
 
 export default useMindMap;
-
